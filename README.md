@@ -10,12 +10,12 @@ This repository certifies the test error of a trained network through its last h
 representation. No parameter count, weight norm, compression or posterior over weights enters the
 bound. With probability at least $1-\delta-\delta'$, simultaneously for all folds $j$ and all $k$ in the grid,
 
-$$
+```math
 \Pr\big[\hat f^{\,\mathrm{full}}(X) \neq Y\big] \;\le\;
 \underbrace{\mathrm{kl}^{-1}_+\big(\hat R_j^{(k)}, c_j\big)}_{\text{Q1}} +
 \underbrace{\mathrm{kl}^{-1}_+\big(\hat D_j^{(k)}, c_j\big)}_{\text{Q2}} +
 \underbrace{\mathrm{kl}^{-1}_+\big(\hat\Delta_j, c_m\big)}_{\text{Q3}}
-$$
+```
 
 | Term | Question | Measured by |
 |---|---|---|
