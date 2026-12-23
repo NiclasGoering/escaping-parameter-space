@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repbound"
+version = "1.0.0"
+description = "Code for 'Escaping Parameter Space: Tight Generalization Bounds via Representation Quality' (NeurIPS 2026)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "numpy",
+    "scipy",       # torchvision needs it to read SVHN
+    "matplotlib",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+imagenet = ["datasets"]   # streams the ImageNet validation set for Table 1
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["repbound"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "experiments"]

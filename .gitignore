@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# downloaded datasets, new runs and redrawn figures
+/data/
+/outputs/
+/figures/
+*.pt

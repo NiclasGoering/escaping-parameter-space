@@ -1,0 +1,26 @@
+# Figure 3: FFNNs trained on SVHN with cross-entropy + lambda * same-class repulsion.
+
+activations: [relu, silu, gelu, tanh]
+seed: 0
+
+width: 1024
+depth: 6
+
+epochs: 5000
+batch_size: 1024
+lr: 1.0e-4            # AdamW, cosine decay to zero
+weight_decay: 1.0e-5
+
+# lambda is zero up to ramp_start, then grows linearly to its full value over ramp_epochs.
+repulsion_weight: 2500.0
+ramp_start: 5
+ramp_epochs: 500
+
+# Accuracies are recorded every epoch up to dense_until, then every eval_every epochs.
+dense_until: 50
+eval_every: 5
+knn_every: 15
+
+# Q1 curve: k-NN on the sign code of the last hidden layer.
+knn_k: 15
+knn_reference_size: 20000
